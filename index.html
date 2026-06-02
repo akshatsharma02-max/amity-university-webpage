@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amity University — Excellence in Education Since 2005</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0a2240;
+      --dark:   #132d52;
+      --gold:   #f5a800;
+      --gold-lt:#ffc840;
+      --cream:  #f9f6f0;
+      --white:  #ffffff;
+      --grey:   #6b7a8d;
+      --light:  #eef1f5;
+      --radius: 10px;
+      --shadow: 0 8px 32px rgba(10,34,64,.13);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); line-height: 1.7; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--light); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    header { position: sticky; top: 0; z-index: 999; background: var(--navy); box-shadow: 0 2px 20px rgba(0,0,0,.4); }
+    nav { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 70px; }
+    .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+    .logo-icon { width: 44px; height: 44px; background: var(--gold); border-radius: 8px; display: grid; place-items: center; font-size: 1.5rem; }
+    .logo-text { color: var(--white); }
+    .logo-text strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: .3px; }
+    .logo-text span { font-size: .68rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+    nav ul { list-style: none; display: flex; gap: .2rem; }
+    nav ul li a { display: block; padding: .45rem .8rem; color: rgba(255,255,255,.8); text-decoration: none; font-size: .83rem; font-weight: 500; border-radius: 6px; transition: all .25s; }
+    nav ul li a:hover, nav ul li a.active { background: rgba(245,168,0,.15); color: var(--gold); }
+    .nav-cta { background: var(--gold) !important; color: var(--navy) !important; font-weight: 700 !important; padding: .45rem 1.1rem !important; }
+    .nav-cta:hover { background: var(--gold-lt) !important; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 92vh;
+      background: linear-gradient(135deg, rgba(10,34,64,.93) 0%, rgba(10,34,64,.72) 55%, transparent 100%),
+                  url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    #home::after { content:''; position:absolute; bottom:0; left:0; right:0; height:80px; background: linear-gradient(transparent, var(--cream)); }
+    .hero-inner { max-width:1200px; margin:0 auto; padding:0 2rem; animation: fadeUp .9s ease both; }
+    .hero-badge { display:inline-flex; align-items:center; gap:.5rem; background:rgba(245,168,0,.18); border:1px solid var(--gold); color:var(--gold); padding:.35rem 1rem; border-radius:50px; font-size:.78rem; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:1.5rem; }
+    .hero-inner h1 { font-family:'Playfair Display',serif; font-size:clamp(2.6rem,6vw,4.8rem); color:var(--white); line-height:1.15; max-width:780px; margin-bottom:1.25rem; }
+    .hero-inner h1 em { color:var(--gold); font-style:normal; }
+    .hero-inner p { font-size:1.05rem; color:rgba(255,255,255,.75); max-width:560px; margin-bottom:2.25rem; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:.85rem 2rem; border-radius:var(--radius); font-weight:600; font-size:.95rem; text-decoration:none; cursor:pointer; border:2px solid transparent; transition:all .25s; }
+    .btn-gold { background:var(--gold); color:var(--navy); }
+    .btn-gold:hover { background:var(--gold-lt); transform:translateY(-2px); }
+    .btn-outline { border-color:rgba(255,255,255,.5); color:var(--white); }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+    .hero-stats { display:flex; gap:2.5rem; flex-wrap:wrap; margin-top:3.5rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,.15); }
+    .stat { color:var(--white); }
+    .stat strong { display:block; font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); }
+    .stat span { font-size:.78rem; color:rgba(255,255,255,.6); letter-spacing:1px; text-transform:uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding:90px 2rem; }
+    section:nth-child(even) { background:var(--white); }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .section-label { display:inline-flex; align-items:center; gap:.5rem; color:var(--gold); font-size:.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:.75rem; }
+    .section-label::before { content:''; width:24px; height:2px; background:var(--gold); }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); color:var(--navy); margin-bottom:1rem; line-height:1.25; }
+    .section-sub { color:var(--grey); max-width:580px; margin-bottom:3rem; }
+
+    /* ── ABOUT ── */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .about-img-wrap { position:relative; }
+    .about-img-wrap img { width:100%; border-radius:16px; display:block; box-shadow:var(--shadow); }
+    .about-badge { position:absolute; bottom:-20px; right:-20px; background:var(--gold); color:var(--navy); padding:1.25rem 1.5rem; border-radius:12px; font-family:'Playfair Display',serif; box-shadow:0 8px 24px rgba(245,168,0,.35); }
+    .about-badge strong { display:block; font-size:2rem; line-height:1; }
+    .about-badge span { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+    .accred-strip { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.5rem; }
+    .accred-pill { background:var(--light); border:1px solid #d0d8e4; color:var(--navy); font-size:.75rem; font-weight:600; padding:.3rem .85rem; border-radius:50px; letter-spacing:.5px; }
+    .values-list { list-style:none; margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    .values-list li { display:flex; align-items:center; gap:.6rem; font-size:.92rem; color:var(--dark); }
+    .values-list li::before { content:'✦'; color:var(--gold); font-size:.75rem; flex-shrink:0; }
+
+    /* ── COURSES TABLE ── */
+    .table-wrap { overflow-x:auto; border-radius:var(--radius); box-shadow:var(--shadow); }
+    table { width:100%; border-collapse:collapse; background:var(--white); }
+    thead { background:var(--navy); color:var(--white); }
+    thead th { padding:1rem 1.25rem; text-align:left; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; }
+    thead th:first-child { border-radius:var(--radius) 0 0 0; }
+    thead th:last-child  { border-radius:0 var(--radius) 0 0; }
+    tbody tr { border-bottom:1px solid var(--light); transition:background .2s; }
+    tbody tr:last-child { border:none; }
+    tbody tr:hover { background:#fdf8ee; }
+    tbody td { padding:.9rem 1.25rem; font-size:.88rem; }
+    .badge { display:inline-block; padding:.2rem .7rem; border-radius:50px; font-size:.72rem; font-weight:700; letter-spacing:.5px; }
+    .badge-blue  { background:#dbeafe; color:#1e40af; }
+    .badge-green { background:#dcfce7; color:#166534; }
+    .badge-red   { background:#fee2e2; color:#991b1b; }
+    .badge-gold  { background:#fef3c7; color:#92400e; }
+
+    /* ── FACULTY ── */
+    .faculty-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.75rem; }
+    .faculty-card { background:var(--white); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); transition:transform .3s,box-shadow .3s; text-align:center; }
+    .faculty-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(10,34,64,.18); }
+    .faculty-card img { width:100%; height:210px; object-fit:cover; object-position:top; }
+    .faculty-info { padding:1.25rem; }
+    .faculty-info h3 { font-family:'Playfair Display',serif; font-size:1.05rem; margin-bottom:.2rem; }
+    .faculty-info .role { color:var(--gold); font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:.4rem; }
+    .faculty-info p { color:var(--grey); font-size:.81rem; }
+
+    /* ── EVENTS ── */
+    .events-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.75rem; }
+    .event-card { background:var(--white); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; transition:transform .3s; }
+    .event-card:hover { transform:translateY(-5px); }
+    .event-img { position:relative; }
+    .event-img img { width:100%; height:185px; object-fit:cover; display:block; }
+    .event-date { position:absolute; top:12px; left:12px; background:var(--gold); color:var(--navy); padding:.4rem .75rem; border-radius:8px; font-size:.78rem; font-weight:800; }
+    .event-body { padding:1.25rem 1.5rem 1.5rem; flex:1; display:flex; flex-direction:column; }
+    .event-cat { color:var(--gold); font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:.5rem; }
+    .event-body h3 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:.6rem; }
+    .event-body p { color:var(--grey); font-size:.84rem; flex:1; }
+    .event-meta { display:flex; gap:1rem; margin-top:1rem; font-size:.79rem; color:var(--grey); flex-wrap:wrap; }
+
+    /* ── GALLERY ── */
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,220px); gap:12px; }
+    .gallery-item { border-radius:10px; overflow:hidden; position:relative; cursor:pointer; }
+    .gallery-item:first-child { grid-column:span 2; grid-row:span 2; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+    .gallery-item:hover img { transform:scale(1.05); }
+    .gallery-overlay { position:absolute; inset:0; background:rgba(10,34,64,.5); display:grid; place-items:center; opacity:0; transition:opacity .3s; }
+    .gallery-overlay span { color:var(--white); font-size:2rem; }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .gallery-cap { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(10,34,64,.75)); color:#fff; font-size:.8rem; padding:.75rem 1rem; font-weight:600; }
+
+    /* ── ADMISSIONS ── */
+    .admissions-wrap { display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:start; }
+    .steps { list-style:none; margin-bottom:2rem; }
+    .steps li { display:flex; gap:1rem; margin-bottom:1.5rem; align-items:flex-start; }
+    .step-num { flex-shrink:0; width:38px; height:38px; background:var(--navy); color:var(--gold); border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:.9rem; }
+    .step-text strong { display:block; font-weight:600; margin-bottom:.15rem; }
+    .step-text p { color:var(--grey); font-size:.875rem; }
+    .form-card { background:var(--navy); border-radius:18px; padding:2.5rem; box-shadow:0 20px 60px rgba(10,34,64,.25); }
+    .form-card h3 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.5rem; margin-bottom:1.75rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-group { margin-bottom:1rem; }
+    .form-group label { display:block; font-size:.78rem; font-weight:600; color:rgba(255,255,255,.6); letter-spacing:.5px; text-transform:uppercase; margin-bottom:.4rem; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); border-radius:8px; color:var(--white); padding:.75rem 1rem; font-size:.9rem; font-family:'DM Sans',sans-serif; outline:none; transition:border-color .25s; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,.3); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); }
+    .form-group select option { background:var(--navy); color:var(--white); }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .btn-submit { width:100%; padding:.9rem; background:var(--gold); color:var(--navy); border:none; border-radius:8px; font-size:1rem; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background .25s,transform .2s; }
+    .btn-submit:hover { background:var(--gold-lt); transform:translateY(-2px); }
+
+    /* ── RANKINGS STRIP ── */
+    .rankings-strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:1rem; margin-bottom:3rem; }
+    .rank-card { background:var(--light); border-radius:12px; padding:1.25rem 1rem; text-align:center; border-top:3px solid var(--gold); }
+    .rank-card strong { display:block; font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--navy); }
+    .rank-card span { font-size:.75rem; color:var(--grey); font-weight:600; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:4rem; align-items:start; }
+    .contact-info-cards { display:flex; flex-direction:column; gap:1.25rem; }
+    .info-card { background:var(--white); border-radius:12px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start; box-shadow:var(--shadow); border-left:4px solid var(--gold); }
+    .info-icon { width:42px; height:42px; background:#fff8e6; color:var(--gold); border-radius:10px; display:grid; place-items:center; font-size:1.2rem; flex-shrink:0; }
+    .info-card strong { display:block; font-size:.9rem; margin-bottom:.2rem; }
+    .info-card p { color:var(--grey); font-size:.84rem; line-height:1.5; }
+    .contact-form-card { background:var(--white); border-radius:18px; padding:2.5rem; box-shadow:var(--shadow); }
+    .contact-form-card h3 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:1.75rem; color:var(--navy); }
+    .contact-form-card .form-group label { color:var(--grey); }
+    .contact-form-card input, .contact-form-card select, .contact-form-card textarea { background:var(--light); border:1px solid #dce1e8; color:var(--navy); }
+    .contact-form-card input:focus, .contact-form-card textarea:focus { border-color:var(--gold); background:var(--white); }
+    .contact-form-card .btn-submit { background:var(--navy); color:var(--white); }
+    .contact-form-card .btn-submit:hover { background:var(--dark); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--navy); color:rgba(255,255,255,.7); }
+    .footer-top { max-width:1200px; margin:0 auto; padding:4rem 2rem 2.5rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; }
+    .footer-brand p { font-size:.87rem; line-height:1.7; margin:1rem 0 1.5rem; }
+    .social-links { display:flex; gap:.75rem; }
+    .social-links a { width:38px; height:38px; background:rgba(255,255,255,.08); border-radius:8px; display:grid; place-items:center; text-decoration:none; color:rgba(255,255,255,.6); font-size:.95rem; transition:all .25s; }
+    .social-links a:hover { background:var(--gold); color:var(--navy); }
+    .footer-col h4 { font-family:'Playfair Display',serif; color:var(--white); font-size:1rem; margin-bottom:1.25rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:.6rem; }
+    .footer-col ul li a { color:rgba(255,255,255,.55); text-decoration:none; font-size:.875rem; transition:color .2s; }
+    .footer-col ul li a:hover { color:var(--gold); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); max-width:1200px; margin:0 auto; padding:1.5rem 2rem; display:flex; justify-content:space-between; align-items:center; font-size:.8rem; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom a { color:var(--gold); text-decoration:none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:900px) {
+      nav ul { display:none; }
+      .about-grid, .admissions-wrap, .contact-grid { grid-template-columns:1fr; }
+      .about-badge { display:none; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .gallery-item:first-child { grid-column:span 2; grid-row:span 1; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:600px) {
+      .form-row { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr; }
+      .gallery-item:first-child { grid-column:span 1; }
+      .footer-top { grid-template-columns:1fr; }
+      .hero-stats { gap:1.5rem; }
+      .rankings-strip { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav>
+    <a href="#home" class="logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">
+        <strong>Amity University</strong>
+        <span>Noida · Est. 2005</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#faculty">Faculty</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#admissions" class="nav-cta">Apply Now</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">⭐ NAAC A+ Accredited · QS World Ranked 951–1000 (2026)</div>
+    <h1>India's Leading Private University — <em>Amity University</em></h1>
+    <p>Established in 2005 in Noida, Uttar Pradesh, Amity University offers 300+ programmes across 150+ institutions with campuses spanning India and the globe — London, Dubai, Singapore, New York, and beyond.</p>
+    <div class="hero-btns">
+      <a href="#admissions" class="btn btn-gold">Apply for Admission 2025–26</a>
+      <a href="#courses"    class="btn btn-outline">Explore Programmes</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>1,00,000+</strong><span>Students Globally</span></div>
+      <div class="stat"><strong>300+</strong><span>Academic Programmes</span></div>
+      <div class="stat"><strong>90%</strong><span>Placement Rate 2024</span></div>
+      <div class="stat"><strong>14</strong><span>International Campuses</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=80" alt="Amity University Campus" loading="lazy"/>
+        <div class="about-badge">
+          <strong>20+</strong>
+          <span>Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div>
+        <span class="section-label">About Amity</span>
+        <h2 class="section-title">A Premier Private Research University</h2>
+        <p style="color:var(--grey);margin-bottom:1rem;">
+          Amity University, Noida (officially Amity University Uttar Pradesh) is a private research university established in 2005 by an Act of the State Legislature of Uttar Pradesh. Part of the Amity Education Group, it is ranked <strong>#22 nationally (NIRF 2025)</strong> under the University category and holds a prestigious <strong>NAAC A+ Grade</strong> accreditation.
+        </p>
+        <p style="color:var(--grey);margin-bottom:1rem;">
+          Spread across an 85-acre hi-tech campus in Sector 125, Noida, the university houses air-conditioned amphitheatre-style classrooms, cutting-edge labs, libraries with over <strong>1 million books</strong>, and separate on-campus accommodation for students. Its unique <em>Mentor-Mentee Concept</em> ensures personalized faculty–student interaction.
+        </p>
+        <p style="color:var(--grey);">
+          Amity has international linkages with the University of Melbourne, Monash University, TU Delft, University of Birmingham, and has campuses in London, Singapore, Dubai, New York, and Tashkent.
+        </p>
+        <div class="accred-strip">
+          <span class="accred-pill">UGC</span>
+          <span class="accred-pill">AICTE</span>
+          <span class="accred-pill">NAAC A+</span>
+          <span class="accred-pill">AIU</span>
+          <span class="accred-pill">ACU</span>
+          <span class="accred-pill">BCI</span>
+          <span class="accred-pill">NCTE</span>
+          <span class="accred-pill">IET</span>
+          <span class="accred-pill">ASIC UK</span>
+          <span class="accred-pill">IACBE</span>
+        </div>
+        <ul class="values-list">
+          <li>Academic Excellence</li>
+          <li>Research &amp; Innovation</li>
+          <li>Global Exposure (SAP)</li>
+          <li>Holistic Development</li>
+          <li>Industry-Integrated Learning</li>
+          <li>2,100+ Patents Filed</li>
+        </ul>
+        <a href="#admissions" class="btn btn-gold" style="margin-top:2rem;display:inline-block;">Explore Amity →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-inner">
+    <span class="section-label">Academic Programmes</span>
+    <h2 class="section-title">Courses Offered at Amity</h2>
+    <p class="section-sub">Amity offers 300+ UG, PG, and Doctoral programmes across Engineering, Management, Science, Law, Arts, Design, Pharmacy, and more.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Programme</th>
+            <th>School / Institute</th>
+            <th>Duration</th>
+            <th>Level</th>
+            <th>Seats</th>
+            <th>Approx. Fee (Total)</th>
+            <th>Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td><strong>B.Tech — Computer Science &amp; Engineering</strong></td>
+            <td>ASET</td>
+            <td>4 Years</td>
+            <td><span class="badge badge-blue">B.Tech</span></td>
+            <td>180</td>
+            <td>₹9.08 – 17.6 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td><strong>MBA (27 Specialisations)</strong></td>
+            <td>Amity Business School</td>
+            <td>2 Years</td>
+            <td><span class="badge badge-green">MBA</span></td>
+            <td>240</td>
+            <td>₹6.4 – 15.8 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td><strong>B.Tech — Artificial Intelligence &amp; ML</strong></td>
+            <td>ASET</td>
+            <td>4 Years</td>
+            <td><span class="badge badge-blue">B.Tech</span></td>
+            <td>120</td>
+            <td>₹9.08 – 17.6 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td><strong>M.Tech — Data Science</strong></td>
+            <td>ASET</td>
+            <td>2 Years</td>
+            <td><span class="badge badge-red">M.Tech</span></td>
+            <td>60</td>
+            <td>₹2.0 – 4.0 L</td>
+            <td>Hybrid</td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td><strong>B.A. — Mass Communication &amp; Journalism</strong></td>
+            <td>ASCO</td>
+            <td>3 Years</td>
+            <td><span class="badge badge-gold">B.A.</span></td>
+            <td>90</td>
+            <td>₹2.5 – 4.0 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td><strong>B.Pharma — Pharmacy</strong></td>
+            <td>Amity Institute of Pharmacy</td>
+            <td>4 Years</td>
+            <td><span class="badge badge-blue">B.Pharma</span></td>
+            <td>60</td>
+            <td>₹4.0 – 6.0 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td><strong>LLB (Hons.) — Law</strong></td>
+            <td>Amity Law School</td>
+            <td>5 Years</td>
+            <td><span class="badge badge-gold">LLB</span></td>
+            <td>80</td>
+            <td>₹3.0 – 5.5 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td><strong>B.Sc — Biotechnology</strong></td>
+            <td>AIBT</td>
+            <td>3 Years</td>
+            <td><span class="badge badge-green">B.Sc</span></td>
+            <td>60</td>
+            <td>₹1.8 – 3.0 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td><strong>BBA — Business Administration</strong></td>
+            <td>Amity Business School</td>
+            <td>3 Years</td>
+            <td><span class="badge badge-gold">BBA</span></td>
+            <td>120</td>
+            <td>₹3.0 – 5.0 L</td>
+            <td>On-Campus</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><strong>Ph.D — (Multiple Disciplines)</strong></td>
+            <td>Research School</td>
+            <td>3–5 Years</td>
+            <td><span class="badge badge-red">Ph.D</span></td>
+            <td>Varies</td>
+            <td>₹1.0 – 2.0 L/yr</td>
+            <td>On-Campus</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty">
+  <div class="section-inner">
+    <span class="section-label">Our Academics</span>
+    <h2 class="section-title">Distinguished Faculty</h2>
+    <p class="section-sub">Amity's 2,287+ academic staff include top scholars from the world's best universities. 33 Amity faculty members are featured in Stanford's Top 2% Scientists in the World list.</p>
+
+    <div class="faculty-grid">
+      <article class="faculty-card">
+        <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=400&q=80" alt="Prof. Balvinder Shukla" loading="lazy"/>
+        <div class="faculty-info">
+          <h3>Prof. Balvinder Shukla</h3>
+          <p class="role">Vice Chancellor</p>
+          <p>Distinguished academic leader · Management expert · Heads Amity's flagship Noida campus</p>
+        </div>
+      </article>
+      <article class="faculty-card">
+        <img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=400&q=80" alt="Dr. Pooja Puri" loading="lazy"/>
+        <div class="faculty-info">
+          <h3>Dr. Pooja Puri</h3>
+          <p class="role">Dean — Amity Business School</p>
+          <p>Ph.D Finance · Ex-Corporate Advisor · Author of 3 management texts</p>
+        </div>
+      </article>
+      <article class="faculty-card">
+        <img src="https://images.unsplash.com/photo-1542178243-bc20204b769f?w=400&q=80" alt="Dr. Rakesh Srivastava" loading="lazy"/>
+        <div class="faculty-info">
+          <h3>Dr. Rakesh Srivastava</h3>
+          <p class="role">Director — ASET (Engineering)</p>
+          <p>Ph.D AI &amp; Robotics · 15 patents · Stanford Top 2% Scientist</p>
+        </div>
+      </article>
+      <article class="faculty-card">
+        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=400&q=80" alt="Dr. Anshul Gupta" loading="lazy"/>
+        <div class="faculty-info">
+          <h3>Dr. Anshul Gupta</h3>
+          <p class="role">Head — Amity Law School</p>
+          <p>LLD, Cambridge · Supreme Court Advocate · Constitutional Law Expert</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-inner">
+    <span class="section-label">Campus Life</span>
+    <h2 class="section-title">Upcoming Events at Amity</h2>
+    <p class="section-sub">From international tech summits to cultural extravaganzas, life at Amity is vibrant, diverse, and enriching.</p>
+
+    <div class="events-grid">
+      <article class="event-card">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Amity Tech Conclave" loading="lazy"/>
+          <div class="event-date">Jul 18, 2025</div>
+        </div>
+        <div class="event-body">
+          <p class="event-cat">Technology</p>
+          <h3>Amity Tech Conclave 2025</h3>
+          <p>India's largest student-run tech conference — 80+ speakers from Google, Microsoft, Infosys, and ISRO, live project showcases, and hackathons.</p>
+          <div class="event-meta">
+            <span>📍 ASCO Auditorium, Noida</span>
+            <span>🕙 9 AM – 7 PM</span>
+          </div>
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80" alt="Amity Youth Fest" loading="lazy"/>
+          <div class="event-date">Sep 5–7, 2025</div>
+        </div>
+        <div class="event-body">
+          <p class="event-cat">Cultural</p>
+          <h3>Amity Youth Fest — Aavartan</h3>
+          <p>Three-day annual cultural extravaganza with music, dance, drama, fashion, and food from 40+ nationalities represented on campus.</p>
+          <div class="event-meta">
+            <span>📍 Amity Open Arena, Noida</span>
+            <span>🕙 10 AM – 11 PM</span>
+          </div>
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="Amity Hackathon" loading="lazy"/>
+          <div class="event-date">Oct 24–25, 2025</div>
+        </div>
+        <div class="event-body">
+          <p class="event-cat">Competition</p>
+          <h3>Amity Innovation Challenge — HackAmity</h3>
+          <p>48-hour hackathon with ₹10 lakh prize pool, mentorship from industry veterans, and direct recruitment by top tech firms.</p>
+          <div class="event-meta">
+            <span>📍 ASET Innovation Lab</span>
+            <span>🕙 Fri 6 PM – Sun 6 PM</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <span class="section-label">Campus Glimpses</span>
+    <h2 class="section-title">Life at Amity University</h2>
+    <p class="section-sub">Explore our 85-acre hi-tech Noida campus — from world-class labs and amphitheatre classrooms to sports facilities and vibrant student life.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=900&q=80" alt="Amity Library — 1 Million Books" loading="lazy"/>
+        <div class="gallery-overlay"><span>📚</span></div>
+        <div class="gallery-cap">Amity Library — 1 Million+ Books &amp; Journals</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&q=80" alt="Research Lab" loading="lazy"/>
+        <div class="gallery-overlay"><span>🔬</span></div>
+        <div class="gallery-cap">High-End Research Laboratories</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&q=80" alt="Students Studying" loading="lazy"/>
+        <div class="gallery-overlay"><span>📖</span></div>
+        <div class="gallery-cap">Amphitheatre Classrooms &amp; Study Spaces</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=500&q=80" alt="Convocation" loading="lazy"/>
+        <div class="gallery-overlay"><span>🎓</span></div>
+        <div class="gallery-cap">Annual Convocation Ceremony</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=500&q=80" alt="Sports Facilities" loading="lazy"/>
+        <div class="gallery-overlay"><span>⚽</span></div>
+        <div class="gallery-cap">World-Class Sports &amp; Recreation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions">
+  <div class="section-inner">
+    <span class="section-label">Enroll Now</span>
+    <h2 class="section-title">Admissions 2025–26 — Now Open</h2>
+    <p class="section-sub">Amity Noida Phase 2 admissions are ongoing. Applications are accepted through JEE Main, CAT, XAT, CMAT, CUET, and merit-based selection.</p>
+
+    <!-- Rankings Strip -->
+    <div class="rankings-strip">
+      <div class="rank-card"><strong>#22</strong><span>NIRF 2025 — University</span></div>
+      <div class="rank-card"><strong>#37</strong><span>NIRF 2025 — Engineering</span></div>
+      <div class="rank-card"><strong>#49</strong><span>NIRF 2025 — Management</span></div>
+      <div class="rank-card"><strong>#18</strong><span>NIRF 2025 — Pharmacy</span></div>
+      <div class="rank-card"><strong>#25</strong><span>NIRF 2025 — Architecture</span></div>
+      <div class="rank-card"><strong>951–1000</strong><span>QS World Rankings 2026</span></div>
+    </div>
+
+    <div class="admissions-wrap">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:1.5rem;">How to Apply</h3>
+        <ol class="steps">
+          <li>
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Register on the Admission Microsite</strong>
+              <p>Visit amity.edu and click "Apply Now". Create a new profile or continue a partially filled form. Application fee: ₹1,500 per programme.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Submit Qualifying Exam Scores</strong>
+              <p>B.Tech: JEE Main / Amity JEE. MBA: CAT / XAT / CMAT / NMAT / GMAT. UG: CUET / Merit-based.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Attend Personal Interview</strong>
+              <p>A Personal Interview (PI) round is mandatory for every programme at Amity University Noida.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <strong>Upload Documents &amp; Verify</strong>
+              <p>Submit mark sheets, ID proof, category certificates, and passport photographs via the admission portal.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">5</div>
+            <div class="step-text">
+              <strong>Pay Fees &amp; Report to Campus</strong>
+              <p>Complete fee payment online and report to the Noida campus on the allotted date. Scholarships available for 80%+ scorers.</p>
+            </div>
+          </li>
+        </ol>
+        <p style="color:var(--grey);font-size:.85rem;">📅 <strong>Phase 2 Last Date:</strong> July 31, 2025 &nbsp;|&nbsp; 📞 <strong>Helpline:</strong> 0120-2445252</p>
+      </div>
+
+      <div class="form-card">
+        <h3>Amity Admission Application</h3>
+        <form action="#" method="post" onsubmit="handleSubmit(event,'admission')">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-fname">First Name *</label>
+              <input type="text" id="adm-fname" name="first_name" placeholder="Rahul" required/>
+            </div>
+            <div class="form-group">
+              <label for="adm-lname">Last Name *</label>
+              <input type="text" id="adm-lname" name="last_name" placeholder="Sharma" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-email">Email *</label>
+              <input type="email" id="adm-email" name="email" placeholder="rahul@email.com" required/>
+            </div>
+            <div class="form-group">
+              <label for="adm-phone">Phone *</label>
+              <input type="tel" id="adm-phone" name="phone" placeholder="+91 98765 43210" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-dob">Date of Birth *</label>
+              <input type="date" id="adm-dob" name="dob" required/>
+            </div>
+            <div class="form-group">
+              <label for="adm-gender">Gender *</label>
+              <select id="adm-gender" name="gender" required>
+                <option value="" disabled selected>Select</option>
+                <option>Male</option><option>Female</option>
+                <option>Other</option><option>Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adm-program">Programme Applying For *</label>
+            <select id="adm-program" name="program" required>
+              <option value="" disabled selected>Choose a programme</option>
+              <option>B.Tech — Computer Science &amp; Engineering (ASET)</option>
+              <option>B.Tech — Artificial Intelligence &amp; ML (ASET)</option>
+              <option>MBA — Amity Business School (ABS)</option>
+              <option>M.Tech — Data Science</option>
+              <option>B.A. — Mass Communication &amp; Journalism</option>
+              <option>B.Pharma — Amity Institute of Pharmacy</option>
+              <option>LLB (Hons.) — Amity Law School</option>
+              <option>B.Sc — Biotechnology</option>
+              <option>BBA — Business Administration</option>
+              <option>Ph.D (Research Programme)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adm-qual">Highest Qualification &amp; % / Score *</label>
+            <input type="text" id="adm-qual" name="qualification" placeholder="e.g. 12th PCM — 92% | JEE Main: 95 percentile" required/>
+          </div>
+          <div class="form-group">
+            <label for="adm-campus">Preferred Campus</label>
+            <select id="adm-campus" name="campus">
+              <option>Noida (Main Campus)</option>
+              <option>Greater Noida</option>
+              <option>Mumbai</option>
+              <option>Lucknow</option>
+              <option>Jaipur</option>
+              <option>Gurugram (Manesar)</option>
+              <option>Dubai (International)</option>
+              <option>London (International)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adm-msg">Additional Information</label>
+            <textarea id="adm-msg" name="message" placeholder="Achievements, scholarship queries, special requirements…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Submit to Amity Admissions →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-label">Reach Us</span>
+    <h2 class="section-title">Contact Amity University</h2>
+    <p class="section-sub">For admissions, placements, research, or any enquiry — our team is ready to assist you.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-cards">
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div>
+              <strong>Main Campus Address</strong>
+              <p>Amity University Uttar Pradesh<br>Sector 125, Noida – 201313<br>Uttar Pradesh, India</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📞</div>
+            <div>
+              <strong>Phone Numbers</strong>
+              <p>Admissions: 0120-2445252<br>General: 0120-4713600</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <p>admissions@amity.edu<br>info@amity.edu</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🌐</div>
+            <div>
+              <strong>Website &amp; Social</strong>
+              <p>www.amity.edu<br>Follow: @AmityUniversity</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🕐</div>
+            <div>
+              <strong>Office Hours</strong>
+              <p>Monday – Friday: 9 AM – 5 PM<br>Saturday: 10 AM – 2 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Send Us a Message</h3>
+        <form action="#" method="post" onsubmit="handleSubmit(event,'contact')">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="con-name">Your Name *</label>
+              <input type="text" id="con-name" name="name" placeholder="Full Name" required/>
+            </div>
+            <div class="form-group">
+              <label for="con-email">Email *</label>
+              <input type="email" id="con-email" name="email" placeholder="you@example.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="con-subject">Subject *</label>
+            <input type="text" id="con-subject" name="subject" placeholder="What is this regarding?" required/>
+          </div>
+          <div class="form-group">
+            <label for="con-dept">Department</label>
+            <select id="con-dept" name="department">
+              <option value="">General Enquiry</option>
+              <option>Admissions Office</option>
+              <option>Amity Business School</option>
+              <option>ASET — Engineering</option>
+              <option>Amity Law School</option>
+              <option>Finance &amp; Scholarship</option>
+              <option>Hostel &amp; Facilities</option>
+              <option>Placement &amp; CRC Cell</option>
+              <option>International Affairs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="con-msg">Message *</label>
+            <textarea id="con-msg" name="message" placeholder="Write your message here…" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo" style="margin-bottom:.5rem;display:inline-flex;">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text"><strong>Amity University</strong><span>Noida · Est. 2005</span></div>
+      </a>
+      <p>Amity University, Noida is a NAAC A+ accredited private research university offering 300+ programmes across Engineering, Management, Law, Science, Arts, and more. Ranked #22 nationally (NIRF 2025) and globally recognized by QS and THE rankings.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Twitter/X">𝕏</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Quick Links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Amity</a></li>
+        <li><a href="#courses">Programmes</a></li>
+        <li><a href="#faculty">Faculty</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Campus Gallery</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Programmes">
+      <h4>Top Programmes</h4>
+      <ul>
+        <li><a href="#courses">B.Tech — CSE / AI</a></li>
+        <li><a href="#courses">MBA — ABS</a></li>
+        <li><a href="#courses">M.Tech — Data Science</a></li>
+        <li><a href="#courses">LLB — Law School</a></li>
+        <li><a href="#courses">B.Pharma</a></li>
+        <li><a href="#admissions">Ph.D Research</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Campuses">
+      <h4>Our Campuses</h4>
+      <ul>
+        <li><a href="#contact">Noida (Main)</a></li>
+        <li><a href="#contact">Mumbai</a></li>
+        <li><a href="#contact">Lucknow</a></li>
+        <li><a href="#contact">London</a></li>
+        <li><a href="#contact">Dubai</a></li>
+        <li><a href="#contact">Singapore</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Amity University Uttar Pradesh. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Use</a> &nbsp;·&nbsp; <a href="#">Accessibility</a></p>
+    <p>UGC · NAAC A+ · NIRF Ranked</p>
+  </div>
+</footer>
+
+<script>
+  /* Active nav on scroll */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('nav ul li a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  });
+
+  /* Toast on form submit */
+  function handleSubmit(e, type) {
+    e.preventDefault();
+    const msg = type === 'admission'
+      ? '🎉 Your Amity admission application has been submitted! Our team will contact you within 48 hours.'
+      : '✅ Your message has been sent to Amity University. We will respond within 24 working hours.';
+    const banner = document.createElement('div');
+    banner.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:9999;background:#0a2240;color:#fff;padding:1rem 1.5rem;border-left:4px solid #f5a800;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.3);max-width:360px;font-family:'DM Sans',sans-serif;font-size:.9rem;animation:fadeUp .4s ease both;`;
+    banner.textContent = msg;
+    document.body.appendChild(banner);
+    e.target.reset();
+    setTimeout(() => banner.remove(), 6000);
+  }
+</script>
+</body>
+</html>
